@@ -1,0 +1,377 @@
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Foreman</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{--bg:#E6EAE7;--surface:#FBFCFB;--ink:#18211D;--muted:#5B6862;--line:#C9D1CC;--accent:#F2B705;--accent-ink:#1A1600;--done:#2E6A4C;--done-soft:#DCEBE2;--warn:#B4441C;
+--display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+@media (prefers-color-scheme: dark){:root{--bg:#111614;--surface:#1A211E;--ink:#E7ECE9;--muted:#97A49D;--line:#2E3833;--accent:#F5C21B;--done:#6CC495;--done-soft:#1E3529;--warn:#F08A5D;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:var(--body);font-size:16px;line-height:1.45;padding-bottom:84px}
+.wrap{max-width:720px;margin:0 auto;padding-left:16px;padding-right:16px}
+header{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg)}
+header .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
+.brand{font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
+.brand span{color:var(--accent)}
+header select{flex:1;min-width:0;font:600 16px var(--body);padding:10px 12px;border-radius:8px;border:0;background:var(--bg);color:var(--ink)}
+.date{font-family:var(--mono);font-size:13px;color:var(--muted);padding-block:14px 4px;text-transform:uppercase;letter-spacing:.06em}
+h2{font-family:var(--display);font-size:30px;line-height:1.05;margin:0;text-transform:uppercase}
+h3{font-family:var(--display);font-size:20px;margin:0;text-transform:uppercase;letter-spacing:.03em}
+main section{display:flex;flex-direction:column;gap:16px;padding-block:8px 24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.count{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.bar{height:4px;background:var(--line)}.bar i{display:block;height:100%;background:var(--done);transition:width .25s}
+.row{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border-top:1px solid var(--line);cursor:pointer;min-height:56px}
+.row:first-of-type{border-top:0}
+.box{flex:none;width:28px;height:28px;border:2px solid var(--muted);border-radius:6px;display:grid;place-items:center;margin-top:1px}
+.row.on .box{background:var(--done);border-color:var(--done)}
+.row.on .box::after{content:"";width:8px;height:14px;border:solid var(--surface);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-2px)}
+.row .t{flex:1;min-width:0}
+.row.on .t b{color:var(--muted);text-decoration:line-through}
+.row b{font-weight:500;display:block}
+.who{font-size:13px;color:var(--done);margin-top:2px}
+.del{flex:none;background:none;border:0;color:var(--muted);font-size:22px;line-height:1;padding:4px 6px;cursor:pointer}
+label.f{display:flex;flex-direction:column;gap:4px;padding:10px 14px;border-top:1px solid var(--line)}
+label.f:first-of-type{border-top:0}
+label.f span{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+input,textarea,select{font:inherit;color:var(--ink)}
+.f input,.f textarea{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px;width:100%}
+.f textarea{min-height:70px;resize:vertical}
+.add{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
+.add input{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px}
+.btn{font:600 15px var(--body);border:0;border-radius:8px;padding:11px 16px;background:var(--accent);color:var(--accent-ink);cursor:pointer;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible,.chip:focus-visible,nav button:focus-visible,.row:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:600 14px var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pill{font:600 11px var(--body);text-transform:uppercase;letter-spacing:.08em;padding:3px 8px;border-radius:999px;background:var(--done-soft);color:var(--done)}
+.note{font-size:14px;color:var(--muted)}
+.banner{background:var(--surface);border:1px dashed var(--warn);border-radius:10px;padding:12px 14px;font-size:14px;display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:12px}
+.empty{padding:22px 14px;color:var(--muted);font-size:15px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line)}
+nav .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding-block:6px}
+nav button{font:700 15px var(--display);text-transform:uppercase;letter-spacing:.06em;background:none;border:0;color:var(--muted);padding:12px 4px;border-radius:8px;cursor:pointer}
+nav button[aria-current="true"]{background:var(--ink);color:var(--bg)}
+.grid2{display:grid;grid-template-columns:1fr 1fr}
+.grid2 label.f{border-top:1px solid var(--line)}
+.grid2 label.f:nth-child(odd){border-right:1px solid var(--line)}
+.mono{font-family:var(--mono)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-family:var(--mono);font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;text-align:right;border-top:1px solid var(--line);white-space:nowrap}
+th{font:600 11px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-top:0}
+td:first-child,th:first-child{text-align:left}
+td.ab{font-weight:700}
+.call{padding:18px 14px;display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center}
+.call .hole{font:700 18px var(--display);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.call .say{font:700 clamp(30px,9vw,46px)/1.05 var(--display);text-transform:uppercase}
+.call .nums{font-family:var(--mono);color:var(--muted)}
+.call .ctl{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;justify-content:center}
+.jobrow{display:flex;align-items:center;gap:10px;padding:12px 14px;border-top:1px solid var(--line)}
+.jobrow:first-of-type{border-top:0}
+.jobrow .t{flex:1;min-width:0}
+.jobrow small{display:block;color:var(--muted)}
+@media (max-width:420px){.grid2{grid-template-columns:1fr}.grid2 label.f:nth-child(odd){border-right:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="wrap"><div class="brand">Fore<span>man</span></div><select id="jobSel" aria-label="Active job"></select></div></header>
+<main class="wrap">
+  <div class="banner"><span>Demo with a sample job. Changes save in this browser only.</span><button class="btn ghost" id="reset" type="button">Reset</button></div>
+  <div id="status"></div>
+  <section id="v-today">
+    <div><div class="date" id="today"></div><h2 id="todayJob">Today</h2></div>
+    <div id="checks"></div>
+    <div class="card">
+      <div class="card-h"><h3>Daily log</h3><span class="count" id="logSaved"></span></div>
+      <div class="grid2">
+        <label class="f"><span>Weather</span><input id="lg-weather" placeholder="Clear, 58°F"></label>
+        <label class="f"><span>Crew on site</span><input id="lg-crew" placeholder="Names / headcount"></label>
+        <label class="f"><span>Hours</span><input id="lg-hours" placeholder="7:00 – 3:30"></label>
+        <label class="f"><span>Deliveries</span><input id="lg-deliv" placeholder="Concrete, posts…"></label>
+      </div>
+      <label class="f"><span>Work done</span><textarea id="lg-work"></textarea></label>
+      <label class="f"><span>Delays / issues</span><textarea id="lg-issues"></textarea></label>
+      <label class="f"><span>Plan for tomorrow</span><textarea id="lg-plan"></textarea></label>
+    </div>
+  </section>
+  <section id="v-jobs" hidden>
+    <div><div class="date">Jobs &amp; punch lists</div><h2 id="jobsTitle">Job tracker</h2></div>
+    <div class="chips" id="kinds"></div>
+    <div class="card">
+      <div class="card-h"><h3 id="kindTitle">Punch list</h3><span class="count" id="kindCount"></span></div>
+      <div id="items"></div>
+      <form class="add" id="itemForm"><input id="itemText" placeholder="Add a punch item" autocomplete="off"><button class="btn">Add</button></form>
+    </div>
+    <div class="card"><div class="card-h"><h3>Job info</h3><span class="note">from the plans and scope letter</span></div><div id="info"></div></div>
+    <div class="card">
+      <div class="card-h"><h3>All jobs</h3><button class="btn ghost" id="showDone" type="button">Show finished</button></div>
+      <div id="jobs"></div>
+      <form class="add" id="jobForm"><input id="jobName" placeholder="New job — park or school name" autocomplete="off"><button class="btn">Add job</button></form>
+    </div>
+  </section>
+  <section id="v-layout" hidden>
+    <div><div class="date">A/B tape triangulation</div><h2>Footing layout</h2></div>
+    <div class="card" id="callCard"></div>
+    <div class="chips" id="modes"></div>
+    <div class="card" id="ctlCard">
+      <div class="card-h"><h3>Control points</h3><span class="note">feet, from plan origin</span></div>
+      <div class="grid2">
+        <label class="f"><span>A — X</span><input id="ax"></label><label class="f"><span>A — Y</span><input id="ay"></label>
+        <label class="f"><span>B — X</span><input id="bx"></label><label class="f"><span>B — Y</span><input id="by"></label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h3>Holes</h3><span class="count" id="holeCount"></span></div>
+      <label class="f"><span id="holesHint">One per line: hole, X, Y</span><textarea id="holes" class="mono" style="min-height:130px"></textarea></label>
+      <label class="f"><span>Shortlist (blank = all)</span><input id="short" placeholder="A2, A3, A7"></label>
+      <div class="add" style="flex-wrap:wrap"><div class="chips" id="sorts"></div></div>
+      <div class="tbl"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+    </div>
+  </section>
+</main>
+<nav><div class="wrap"><button data-v="today" aria-current="true">Today</button><button data-v="jobs">Jobs</button><button data-v="layout">Layout</button></div></nav>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const d=new Date();
+const TODAY=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+$("#today").textContent=d.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
+
+/* ---------- demo data store (stands in for the shared crew database) ---------- */
+const DKEY="foremanDemo.v1";
+function seed(){
+  const now=Date.now(),h=3600e3;
+  const j="job1";
+  return {jobs:{job1:{name:"Sample Park Playground",status:"active",createdAt:now-30*24*h,info:{maker:"Playground equipment manufacturer",address:"Sample Park, Anytown",contact:"Parks dept. site rep",drawing:"Sample drawing",order:"Sample order",dates:"Weeks 1–3",scope:"Install one post-and-deck structure, two swings, freestanding play pieces; all footings and concrete.",posts:"Footings 12\" dia., 36\" deep unless noted."}},
+               job2:{name:"Sample School Playground",status:"active",createdAt:now-10*24*h,info:{}},
+               job3:{name:"Sample Town Park",status:"done",createdAt:now-90*24*h,info:{}}},
+    days:{[`${j}_${TODAY}`]:{jobId:j,date:TODAY,checks:{tailgate:{by:"c1",at:now-5*h},ppe:{by:"c1",at:now-5*h},utility:{by:"me",at:now-5*h},fence:{by:"c2",at:now-4.8*h},equip:{by:"c2",at:now-4.6*h},plans:{by:"me",at:now-4.5*h},depth:{by:"me",at:now-2*h}},
+      weather:"Clear, 52°F",crew:"3 on site",hours:"7:00 – 3:30",deliv:"Concrete, 4 yd",work:"Laid out and dug 14 footings, set first 6 posts",issues:"Rock at A9 — hand dug",plan:"Pour remaining footings, start decks"}},
+    items:{i1:{jobId:j,kind:"punch",text:"Touch-up paint on deck edges",done:false,createdAt:now-3*h},i2:{jobId:j,kind:"punch",text:"Drive rivets in all clamps",done:false,createdAt:now-3*h},i3:{jobId:j,kind:"punch",text:"Final torque check",done:true,doneBy:"c1",doneAt:now-2*h,createdAt:now-4*h},
+      i4:{jobId:j,kind:"task",text:"Call in concrete for Thursday",done:false,createdAt:now-6*h},i5:{jobId:j,kind:"task",text:"Confirm surfacing delivery date",done:true,doneBy:"me",doneAt:now-24*h,createdAt:now-30*h},
+      i6:{jobId:j,kind:"material",text:"Extra bag of anchor cement",done:false,createdAt:now-5*h},i7:{jobId:j,kind:"inspection",text:"Owner walk-through, structure 1",done:false,createdAt:now-5*h}},
+    layout:{[j]:{mode:"ab",holes:"A1, 6'-2 1/2\", 25'-9 1/2\", 12\nA2, 10'-5\", 27'-9\", 12\nA3, 14'-8\", 24'-3\", 12\nA4, 18'-11\", 21'-6 1/2\", 12\nA5, 22'-3\", 18'-10\", 12\nA6, 26'-7 1/2\", 15'-4\", 12\nA7, 30'-0\", 12'-8\", 12\nA8, 33'-6\", 9'-11 1/2\", 12",short:"",done:{A1:{by:"me",at:now-3*h},A2:{by:"me",at:now-3*h}}}}};
+}
+function load(){try{const v=JSON.parse(localStorage.getItem(DKEY));if(v&&v.jobs)return v}catch(e){}return seed()}
+let data=load();
+const subs=new Set();
+const persist=()=>{try{localStorage.setItem(DKEY,JSON.stringify(data))}catch(e){};subs.forEach(f=>f())};
+const clone=v=>JSON.parse(JSON.stringify(v));
+const merge=(a,b)=>{const o={...a};for(const k in b){const v=b[k];o[k]=v&&typeof v==="object"&&!Array.isArray(v)&&a[k]&&typeof a[k]==="object"?{...a[k],...v}:v}return o};
+const DB={
+  doc(p){const [c,id]=p.split("/");return{
+    async update(patch){if(!data[c][id]){const e=new Error("missing");e.code="invalid_argument";throw e}data[c][id]=merge(data[c][id],patch);persist()},
+    async set(v){data[c][id]=clone(v);persist()},
+    async delete(){delete data[c][id];persist()},
+    onSnapshot(cb){const f=()=>{const v=data[c][id];cb({exists:!!v,data:()=>clone(v||{}),metadata:{hasPendingWrites:false}})};subs.add(f);setTimeout(f);return()=>subs.delete(f)}}},
+  collection(c){const q=flt=>({onSnapshot(cb){const f=()=>cb({docs:Object.entries(data[c]).filter(([,v])=>!flt||v[flt[0]]===flt[1]).map(([id,v])=>({id,data:()=>clone(v)}))});subs.add(f);setTimeout(f);return()=>subs.delete(f)}});
+    return{async add(v){const id="x"+Math.random().toString(36).slice(2,9);data[c][id]=clone(v);persist();return{id}},where:(k,op,v)=>q([k,v]),onSnapshot:cb=>q().onSnapshot(cb)}}
+};
+const CREW={me:"You",c1:"Crew lead",c2:"Laborer"};
+const USER={id:async()=>"me",can:async()=>true,profiles:async ids=>Object.fromEntries(ids.map(i=>[i,{name:CREW[i]||"Crew"}]))};
+$("#reset").onclick=()=>{data=seed();try{localStorage.removeItem(DKEY)}catch(e){};S.jobId="job1";ls.set("fm.job","job1");persist();renderJobSel();subJob()};
+
+/* ---------- checklist template ---------- */
+const CHECKS=[
+ {g:"Start of day",items:[["tailgate","Tailgate safety talk held"],["ppe","Crew in PPE — hard hats, vests, boots, eyes"],["utility","Utility mark-outs on site and checked (811)"],["fence","Site fenced and barricaded"],["equip","Equipment pre-check — skid steer, auger, mixer"],["tools","Trailer and tool inventory checked"],["plans","Current plans and layout sheet on site"],["deliv","Today's deliveries confirmed"]]},
+ {g:"During the day",items:[["depth","Footing depths checked against plans"],["plumb","Posts plumb, square and at height"],["zones","Use zones and clearances checked"],["surf","Safety surfacing depth/coverage checked"],["photos","Progress photos taken"],["hydrate","Water and breaks for crew"]]},
+ {g:"End of day",items:[["holes","Open holes covered or barricaded"],["clean","Site cleaned, debris removed"],["lock","Tools and equipment locked up"],["secure","Fencing closed and secured"],["log","Daily log filled in"],["tmrw","Tomorrow's plan set"]]}
+];
+const KINDS=[["punch","Punch list"],["task","Tasks"],["material","Materials"],["inspection","Inspections"]];
+const S={db:null,user:null,uid:null,canWrite:true,jobs:[],jobId:ls.get("fm.job")||"job1",day:{},items:[],layout:{},kind:"punch",showDone:false,sort:"num",idx:0,names:{}};
+let unsub=[];
+
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-current",x===b));
+  ["today","jobs","layout"].forEach(v=>$("#v-"+v).hidden=v!==b.dataset.v);
+  ls.set("fm.tab",b.dataset.v); window.scrollTo(0,0);
+});
+const lastTab=ls.get("fm.tab"); if(lastTab) document.querySelector(`nav button[data-v="${lastTab}"]`)?.click();
+
+async function names(ids){
+  ids=[...new Set(ids.filter(Boolean))]; if(!S.user||!ids.length) return;
+  try{const ps=await S.user.profiles(ids); let ch=false;
+    for(const id of ids){const n=(ps[id]&&ps[id].name)||"Someone"; if(S.names[id]!==n){S.names[id]=n;ch=true}}
+    if(ch){renderChecks();renderItems()}}catch(e){}
+}
+const nm=id=>id===S.uid?"you":(S.names[id]||"Someone");
+const hhmm=t=>t?new Date(t).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}):"";
+
+function renderJobSel(){
+  const act=S.jobs.filter(j=>j.status!=="done");
+  const sel=$("#jobSel");
+  sel.innerHTML=act.length?act.map(j=>`<option value="${esc(j.id)}">${esc(j.name)}</option>`).join(""):`<option value="">No jobs yet — add one in Jobs</option>`;
+  if(S.loaded&&!act.find(j=>j.id===S.jobId)){S.jobId=act[0]?.id||null; ls.set("fm.job",S.jobId||""); subJob()}
+  sel.value=S.jobId||"";
+  const j=job(); if(S.infoFor!==S.jobId||!document.activeElement?.id?.startsWith("in-")){S.infoFor=S.jobId;renderInfo()}
+  $("#todayJob").textContent=j?j.name:"Today"; $("#jobsTitle").textContent=j?j.name:"Job tracker";
+}
+const job=()=>S.jobs.find(j=>j.id===S.jobId);
+$("#jobSel").onchange=e=>{S.jobId=e.target.value;ls.set("fm.job",S.jobId);renderJobSel();subJob()};
+function renderJobs(){
+  const list=S.jobs.filter(j=>S.showDone||j.status!=="done");
+  $("#jobs").innerHTML=list.length?list.map(j=>`<div class="jobrow"><div class="t"><b>${esc(j.name)}</b> ${j.status==="done"?'<span class="pill">Finished</span>':""}<small>${j.id===S.jobId?"Active job":""}</small></div>
+    <button class="btn ghost" data-act="${j.status==="done"?"reopen":"finish"}" data-id="${esc(j.id)}" type="button">${j.status==="done"?"Reopen":"Finish"}</button></div>`).join(""):`<div class="empty">No jobs yet. Add your first site below.</div>`;
+  $("#showDone").textContent=S.showDone?"Hide finished":"Show finished";
+}
+$("#showDone").onclick=()=>{S.showDone=!S.showDone;renderJobs()};
+$("#jobs").onclick=async e=>{const b=e.target.closest("button[data-id]"); if(!b||!S.db) return;
+  try{await S.db.doc("jobs/"+b.dataset.id).update({status:b.dataset.act==="finish"?"done":"active"})}catch(err){fail(err)}};
+$("#jobForm").onsubmit=async e=>{e.preventDefault(); const n=$("#jobName").value.trim(); if(!n||!S.db) return;
+  try{const r=await S.db.collection("jobs").add({name:n,status:"active",createdAt:Date.now(),by:S.uid,info:{}}); $("#jobName").value=""; S.jobId=r.id; ls.set("fm.job",r.id); subJob()}catch(err){fail(err)}};
+
+function renderChecks(){
+  const c=(S.day.checks)||{}; const has=!!S.jobId;
+  $("#checks").innerHTML=CHECKS.map(grp=>{
+    const done=grp.items.filter(([k])=>c[k]).length;
+    return `<div class="card"><div class="card-h"><h3>${grp.g}</h3><span class="count">${done}/${grp.items.length}</span></div>
+    <div class="bar"><i style="width:${done/grp.items.length*100}%"></i></div>
+    ${grp.items.map(([k,t])=>{const v=c[k];return `<div class="row ${v?"on":""}" role="checkbox" tabindex="0" aria-checked="${!!v}" data-k="${k}"><span class="box"></span><span class="t"><b>${t}</b>${v?`<div class="who">${esc(nm(v.by))} · ${hhmm(v.at)}</div>`:""}</span></div>`}).join("")}</div>`}).join("")
+    + (has?"":`<div class="banner">Add a job in the Jobs tab to start today's checklist.</div>`);
+}
+async function toggleCheck(k){
+  if(!S.db||!S.jobId||!S.canWrite) return;
+  const cur=(S.day.checks||{})[k]; const val=cur?null:{by:S.uid,at:Date.now()};
+  S.day={...S.day,checks:{...(S.day.checks||{}),[k]:val}}; renderChecks();
+  await writeDay({checks:{[k]:val}});
+}
+$("#checks").onclick=e=>{const r=e.target.closest(".row"); if(r) toggleCheck(r.dataset.k)};
+$("#checks").onkeydown=e=>{const r=e.target.closest(".row"); if(r&&(e.key===" "||e.key==="Enter")){e.preventDefault();toggleCheck(r.dataset.k)}};
+let dayQ=Promise.resolve();
+function writeDay(patch){
+  const ref=S.db.doc(`days/${S.jobId}_${TODAY}`);
+  dayQ=dayQ.then(async()=>{try{await ref.update({...patch,updatedAt:Date.now()})}catch(err){
+    if(err&&err.code==="invalid_argument"){try{await ref.set({jobId:S.jobId,date:TODAY,checks:{},...S.day,...patch,updatedAt:Date.now()})}catch(e2){fail(e2)}}else fail(err)}});
+  return dayQ;
+}
+const LOG=["weather","crew","hours","deliv","work","issues","plan"]; let logT;
+LOG.forEach(f=>$("#lg-"+f).addEventListener("input",()=>{clearTimeout(logT);$("#logSaved").textContent="Saving…";
+  logT=setTimeout(async()=>{if(!S.db||!S.jobId)return;const p={};LOG.forEach(k=>p[k]=$("#lg-"+k).value);S.day={...S.day,...p};await writeDay(p);$("#logSaved").textContent="Saved"},800)}));
+function renderLog(){LOG.forEach(f=>{const el=$("#lg-"+f); if(document.activeElement!==el) el.value=S.day[f]||""; el.disabled=!S.jobId||!S.canWrite})}
+
+$("#kinds").innerHTML=KINDS.map(([k,t])=>`<button class="chip" data-k="${k}" type="button" aria-pressed="${k===S.kind}">${t}</button>`).join("");
+$("#kinds").onclick=e=>{const b=e.target.closest(".chip"); if(!b) return; S.kind=b.dataset.k;
+  document.querySelectorAll("#kinds .chip").forEach(x=>x.setAttribute("aria-pressed",x===b)); renderItems()};
+function renderItems(){
+  const t=KINDS.find(k=>k[0]===S.kind)[1]; $("#kindTitle").textContent=t;
+  $("#itemText").placeholder="Add to "+t.toLowerCase();
+  const list=S.items.filter(i=>i.kind===S.kind).sort((a,b)=>(a.done-b.done)||(a.createdAt-b.createdAt));
+  const open=list.filter(i=>!i.done).length; $("#kindCount").textContent=list.length?`${open} open`:"";
+  $("#items").innerHTML=!S.jobId?`<div class="empty">Pick or add a job first.</div>`:list.length?list.map(i=>`<div class="row ${i.done?"on":""}" role="checkbox" tabindex="0" aria-checked="${!!i.done}" data-id="${esc(i.id)}"><span class="box"></span><span class="t"><b>${esc(i.text)}</b>${i.done?`<div class="who">Done by ${esc(nm(i.doneBy))} · ${new Date(i.doneAt).toLocaleDateString()}</div>`:""}</span><button class="del" data-del="${esc(i.id)}" aria-label="Delete" type="button">×</button></div>`).join(""):`<div class="empty">Nothing here yet. Add the first one below.</div>`;
+}
+$("#items").onclick=async e=>{if(!S.db) return;
+  const del=e.target.closest("[data-del]"); if(del){try{await S.db.doc("items/"+del.dataset.del).delete()}catch(err){fail(err)} return}
+  const r=e.target.closest(".row"); if(!r) return; const it=S.items.find(i=>i.id===r.dataset.id);
+  try{await S.db.doc("items/"+it.id).update(it.done?{done:false,doneBy:null,doneAt:null}:{done:true,doneBy:S.uid,doneAt:Date.now()})}catch(err){fail(err)}};
+$("#items").onkeydown=e=>{if((e.key===" "||e.key==="Enter")&&e.target.classList.contains("row")){e.preventDefault();e.target.click()}};
+$("#itemForm").onsubmit=async e=>{e.preventDefault(); const t=$("#itemText").value.trim(); if(!t||!S.db||!S.jobId) return;
+  try{await S.db.collection("items").add({jobId:S.jobId,kind:S.kind,text:t,done:false,createdAt:Date.now(),by:S.uid}); $("#itemText").value=""}catch(err){fail(err)}};
+
+function parseLen(s){
+  s=String(s??"").trim().replace(/[’′]/g,"'").replace(/[”″]/g,'"'); if(!s) return NaN;
+  let neg=false; if(s[0]==="-"){neg=true;s=s.slice(1).trim()}
+  const frac=t=>{t=t.replace(/"/g,"").replace(/^[-\s]+/,"").trim(); if(!t) return 0;
+    const m=t.match(/^(\d+(?:\.\d+)?)?(?:[\s-]+)?(?:(\d+)\/(\d+))?$/); if(!m||(!m[1]&&!m[2])) return NaN;
+    return (m[1]?+m[1]:0)+(m[2]?m[2]/m[3]:0)};
+  let v;
+  if(s.includes("'")){const [f,r]=s.split("'");v=+f+frac(r||"")/12}
+  else if(s.includes('"')){v=frac(s)/12}
+  else v=+s;
+  return isFinite(v)?(neg?-v:v):NaN;
+}
+const ONES="zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" ");
+const TENS=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+function words(n){if(n<20)return ONES[n]; if(n<100)return TENS[Math.floor(n/10)]+(n%10?"-"+ONES[n%10]:""); return words(Math.floor(n/100))+" hundred"+(n%100?" "+words(n%100):"")}
+const step=()=>S.layout.mode==="ab"?2:1;
+const split=ft=>{const k=step(),t=Math.round(Math.abs(ft)*12*k);const ins=t/k;return[Math.floor(ins/12),Math.floor(ins%12),t%k?1:0,ft<0]};
+const fmt=ft=>{if(!isFinite(ft))return"—";const[f,i,h,neg]=split(ft);return`${neg?"-":""}${f}' ${i}${h?"½":""}"`};
+const say=ft=>{const[f,i,h]=split(ft);return`${words(f)} ${i||h?(i?words(i):"oh")+(h?" and a half":""):"even"}`};
+function computed(){
+  const L=S.layout, ab=L.mode==="ab";
+  const A={x:parseLen(L.ax),y:parseLen(L.ay)}, B={x:parseLen(L.bx),y:parseLen(L.by)};
+  const short=String(L.short||"").split(/[,\s]+/).filter(Boolean).map(x=>x.toUpperCase());
+  let rows=String(L.holes||"").split("\n").map(l=>l.split(/\s*[,\t]\s*/)).filter(p=>p.length>=3&&p[0].trim()).map(p=>{
+    const n=p[0].trim(), dia=(p[3]||"").trim();
+    if(ab){const a=parseLen(p[1]),b=parseLen(p[2]);return{n,a,b,dia,x:NaN,y:NaN}}
+    const x=parseLen(p[1]),y=parseLen(p[2]);return{n,x,y,dia,a:Math.hypot(x-A.x,y-A.y),b:Math.hypot(x-B.x,y-B.y)}})
+    .filter(r=>isFinite(r.a)&&isFinite(r.b));
+  if(short.length) rows=rows.filter(r=>short.includes(r.n.toUpperCase()));
+  const key=n=>parseFloat(n.replace(/^\D+/,""));
+  const num=(a,b)=>(key(a.n)-key(b.n))||a.n.localeCompare(b.n);
+  rows.sort(S.sort==="a"?(p,q)=>q.a-p.a:S.sort==="b"?(p,q)=>q.b-p.b:S.sort==="ab"?(p,q)=>(q.a+q.b)-(p.a+p.b):num);
+  return{rows,ok:ab||(isFinite(A.x)&&isFinite(A.y)&&isFinite(B.x)&&isFinite(B.y)),ab};
+}
+const MODES=[["xy","Plan gives X / Y"],["ab","Plan gives A / B"]];
+$("#modes").onclick=e=>{const b=e.target.closest(".chip");if(!b||!S.jobId||!S.canWrite)return;saveLayout({mode:b.dataset.m})};
+const SORTS=[["num","By hole #"],["a","Furthest from A"],["b","Furthest from B"],["ab","Furthest A+B"]];
+$("#sorts").innerHTML=SORTS.map(([k,t])=>`<button class="chip" type="button" data-s="${k}" aria-pressed="${k===S.sort}">${t}</button>`).join("");
+$("#sorts").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;S.sort=b.dataset.s;S.idx=0;document.querySelectorAll("#sorts .chip").forEach(x=>x.setAttribute("aria-pressed",x===b));renderLayout()};
+const isSet=n=>!!(S.layout.done||{})[n];
+const dia=d=>/^\d+$/.test(d)?d+'"':esc(d||"");
+function renderLayout(){
+  const mode=S.layout.mode==="ab"?"ab":"xy";
+  $("#modes").innerHTML=MODES.map(([k,t])=>`<button class="chip" type="button" data-m="${k}" aria-pressed="${k===mode}">${t}</button>`).join("");
+  $("#ctlCard").hidden=mode==="ab";
+  $("#holesHint").textContent=mode==="ab"?`One per line: hole, A, B, dia  (e.g. A2, 6'-2 1/2", 25'-9 1/2", 12)`:`One per line: hole, X, Y  (20.5 or 20'6")`;
+  ["ax","ay","bx","by","holes","short"].forEach(k=>{const el=$("#"+k);if(document.activeElement!==el)el.value=S.layout[k]??""; el.disabled=!S.jobId||!S.canWrite});
+  const {rows,ok,ab}=computed(); const nset=rows.filter(r=>isSet(r.n)).length;
+  $("#holeCount").textContent=rows.length?`${nset}/${rows.length} set`:"";
+  $("#thead").innerHTML=`<tr><th>Set</th><th>Hole</th>${ab?"":"<th>X</th><th>Y</th>"}<th>To A</th><th>To B</th><th>Dia</th></tr>`;
+  $("#tbody").innerHTML=ok&&rows.length?rows.map(r=>`<tr data-n="${esc(r.n)}" style="cursor:pointer${isSet(r.n)?";opacity:.45":""}"><td>${isSet(r.n)?"✓":"○"}</td><td>${esc(r.n)}</td>${ab?"":`<td>${fmt(r.x)}</td><td>${fmt(r.y)}</td>`}<td class="ab">${fmt(r.a)}</td><td class="ab">${fmt(r.b)}</td><td>${dia(r.dia)}</td></tr>`).join(""):`<tr><td colspan="7" style="text-align:left;font-family:var(--body);color:var(--muted)">${ok?"Add holes above to see tape distances.":"Enter both control points to see tape distances."}</td></tr>`;
+  if(S.idx>=rows.length)S.idx=0; const r=ok&&rows[S.idx];
+  $("#callCard").innerHTML=r?`<div class="call"><div class="hole">Hole ${esc(r.n)} · ${S.idx+1} of ${rows.length}${r.dia?" · "+dia(r.dia):""}${isSet(r.n)?" · set":""}</div><div class="say">${say(r.a)}, ${say(r.b)}</div><div class="nums">A ${fmt(r.a)} · B ${fmt(r.b)}</div>
+    <div class="ctl"><button class="btn ghost" type="button" data-n="-1">Prev</button><button class="btn ghost" type="button" id="speak">Say it</button><button class="btn" type="button" data-mark="${esc(r.n)}">${isSet(r.n)?"Unmark":"Mark set"}</button><button class="btn ghost" type="button" data-n="1">Next</button></div></div>`
+    :`<div class="empty">Load a footing table to call tapes one hole at a time.</div>`;
+}
+async function toggleSet(n){if(!S.db||!S.jobId||!S.canWrite)return;
+  const v=isSet(n)?null:{by:S.uid,at:Date.now()}; S.layout={...S.layout,done:{...(S.layout.done||{}),[n]:v}}; renderLayout(); await saveLayout({done:{[n]:v}},true)}
+$("#tbody").onclick=e=>{const tr=e.target.closest("tr[data-n]"); if(tr) toggleSet(tr.dataset.n)};
+$("#callCard").onclick=e=>{const b=e.target.closest("button");if(!b)return;const {rows}=computed();
+  if(b.dataset.n){S.idx=(S.idx+ +b.dataset.n+rows.length)%rows.length;renderLayout();return}
+  if(b.dataset.mark){toggleSet(b.dataset.mark);return}
+  const r=rows[S.idx];try{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(`${say(r.a)}, ${say(r.b)}. ${say(r.a)}, ${say(r.b)}.`))}catch(err){}};
+let layQ=Promise.resolve();
+function saveLayout(patch,quiet){
+  if(!quiet){S.layout={...S.layout,...patch};S.idx=0;renderLayout()}
+  if(!S.db||!S.jobId) return layQ; const ref=S.db.doc("layout/"+S.jobId);
+  layQ=layQ.then(async()=>{try{await ref.update({...patch,updatedAt:Date.now()})}catch(err){
+    if(err&&err.code==="invalid_argument"){try{await ref.set({...S.layout,updatedAt:Date.now()})}catch(e2){fail(e2)}}else fail(err)}});
+  return layQ;
+}
+let layT;
+["ax","ay","bx","by","holes","short"].forEach(k=>$("#"+k).addEventListener("input",e=>{S.layout={...S.layout,[k]:e.target.value};S.idx=0;renderLayout();
+  clearTimeout(layT);layT=setTimeout(()=>{const p={};["ax","ay","bx","by","holes","short"].forEach(f=>p[f]=S.layout[f]??"");saveLayout(p,true)},900)}));
+
+const INFO=[["maker","Manufacturer"],["address","Site address"],["contact","Site contact"],["drawing","Drawing #"],["order","Order #"],["dates","Install dates"],["scope","Scope"],["posts","Posts / notes"]];
+let infoT;
+function renderInfo(){const j=job(); const info=(j&&j.info)||{};
+  $("#info").innerHTML=j?INFO.map(([k,t])=>`<label class="f"><span>${t}</span>${k==="scope"||k==="posts"?`<textarea id="in-${k}">${esc(info[k]||"")}</textarea>`:`<input id="in-${k}" value="${esc(info[k]||"")}">`}</label>`).join(""):`<div class="empty">Pick or add a job first.</div>`;
+  $("#info").querySelectorAll("input,textarea").forEach(el=>{el.disabled=!S.canWrite;el.addEventListener("input",()=>{clearTimeout(infoT);infoT=setTimeout(async()=>{
+    const p={};INFO.forEach(([k])=>p[k]=$("#in-"+k).value); try{await S.db.doc("jobs/"+S.jobId).update({info:p})}catch(err){fail(err)}},800)})});
+}
+
+function fail(){status("Couldn't save that. Try again.")}
+function status(msg){$("#status").innerHTML=msg?`<div class="banner">${esc(msg)}</div>`:""}
+function subJob(){
+  unsub.forEach(u=>u());unsub=[];S.day={};S.items=[];S.layout={};renderChecks();renderLog();renderItems();renderLayout();
+  if(!S.db||!S.jobId) return;
+  unsub.push(S.db.doc(`days/${S.jobId}_${TODAY}`).onSnapshot(s=>{S.day=s.exists?{...s.data()}:{};renderChecks();renderLog();
+    names(Object.values(S.day.checks||{}).map(v=>v&&v.by))}));
+  unsub.push(S.db.collection("items").where("jobId","==",S.jobId).onSnapshot(s=>{S.items=s.docs.map(x=>({id:x.id,...x.data()}));renderItems();names(S.items.map(i=>i.doneBy))}));
+  unsub.push(S.db.doc("layout/"+S.jobId).onSnapshot(s=>{const v=s.exists?s.data():{};if(!s.metadata.hasPendingWrites){S.layout={...v};renderLayout()}}));
+}
+renderChecks();renderLog();renderItems();renderLayout();
+
+(async()=>{
+  S.db=DB;S.user=USER;S.uid=await USER.id();
+  let first=true;
+  DB.collection("jobs").onSnapshot(s=>{S.loaded=true;S.jobs=s.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
+    renderJobSel(); renderJobs(); if(first){first=false;subJob()}});
+})();
+}
+</script>
+</body></html>
