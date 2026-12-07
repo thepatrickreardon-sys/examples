@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patrick Reardon — Project Tools</title>
+<meta name="claude:search" content="A one-page portfolio of field and project management tools for playground installation: phasing and billing plans, footing layout apps, crew checklists, punch lists and safety training. Each card opens the tool. Looks like a site plan with survey layout lines on a concrete-grey sheet with safety-orange marks.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, confident, field-built — a foreman's job binder, not a sales brochure
+   IDEA: a stamped site-plan sheet: survey control points, tape lines, footings
+   PICTURE: A/B triangulation drawing to a row of footings — the core skill
+   COLOUR/TYPE: concrete paper, charcoal ink, survey-paint orange; Barlow Condensed + Barlow
+   LAYOUT: title + drawing band, then six numbered-by-order tool rows */
+:root{color-scheme:light dark;--bg:light-dark(#efede8,#16181a);--sheet:light-dark(#fbfaf7,#1f2225);--ink:light-dark(#1f2326,#ecebe6);--mut:light-dark(#5d6266,#a3a8ac);--line:light-dark(#d6d2c8,#33383c);--or:light-dark(#e2580f,#ff7a33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1040px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px) 56px}
+h1,h2,h3{font-family:"Barlow Condensed",sans-serif;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:center;background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:clamp(20px,4vw,40px)}
+.top h1{font-size:clamp(34px,5vw,50px);line-height:1.05;text-wrap:balance}
+.top p{color:var(--mut);margin:12px 0 0;max-width:46ch}
+.who{margin-top:18px;font-weight:600}
+.who span{color:var(--mut);font-weight:400}
+.plan{width:100%;height:auto;display:block}
+.plan .t{stroke:var(--or);stroke-width:1.6;stroke-dasharray:6 5;fill:none;animation:draw 2.4s ease-out both}
+@keyframes draw{from{stroke-dashoffset:220}to{stroke-dashoffset:0}}
+.plan text{font:600 13px Barlow,sans-serif;fill:var(--mut)}
+.plan .k{font:700 16px "Barlow Condensed",sans-serif;fill:var(--ink)}
+@media(max-width:700px){.top{grid-template-columns:1fr}}
+</style>
+<section class="top">
+  <div>
+    <h1>Project tools I built to run playground installs</h1>
+    <p>Phasing and billing, footing layout, crew checklists, closeout and safety. Built from manufacturer install packets and used by my crew on real jobs.</p>
+    <div class="who">Patrick Reardon <span>· Foreman, playground installation · CPSI</span></div>
+  </div>
+  <svg class="plan" viewBox="0 0 420 260" role="img" aria-label="Site plan: control points A and B with tape lines to footings">
+    <defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="currentColor" stroke-opacity=".08"/></pattern></defs>
+    <rect width="420" height="260" fill="url(#g)" style="color:var(--ink)"/>
+    <rect x="150" y="40" width="230" height="150" rx="10" fill="none" stroke="var(--line)" stroke-width="2"/>
+    <text x="160" y="60">Play area</text>
+    <g>
+      <line class="t" x1="40" y1="225" x2="200" y2="95"/><line class="t" x1="300" y1="235" x2="200" y2="95"/>
+      <line class="t" x1="40" y1="225" x2="290" y2="105" style="animation-delay:.4s"/><line class="t" x1="300" y1="235" x2="290" y2="105" style="animation-delay:.4s"/>
+      <line class="t" x1="40" y1="225" x2="250" y2="160" style="animation-delay:.8s"/><line class="t" x1="300" y1="235" x2="250" y2="160" style="animation-delay:.8s"/>
+    </g>
+    <g fill="var(--sheet)" stroke="var(--ink)" stroke-width="2">
+      <circle cx="200" cy="95" r="7"/><circle cx="290" cy="105" r="7"/><circle cx="250" cy="160" r="7"/><circle cx="340" cy="150" r="7"/><circle cx="190" cy="160" r="7"/>
+    </g>
+    <g fill="var(--or)"><path d="M40 213l9 16h-18z"/><path d="M300 223l9 16h-18z"/></g>
+    <text class="k" x="22" y="250">A</text><text class="k" x="314" y="250">B</text>
+    <text x="206" y="86">58′ 5″ · 60′ 7″</text>
+  </svg>
+</section>
+
+<style>
+.tools{margin-top:28px}
+.tools h2{font-size:24px;margin:0 0 12px}
+a.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:16px;align-items:start;text-decoration:none;color:inherit;background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:16px 18px;margin-bottom:10px;transition:border-color .15s}
+a.row:hover,a.row:focus-visible{border-color:var(--or);outline:none}
+.n{font:700 26px/1 "Barlow Condensed",sans-serif;color:var(--or)}
+.row h3{font-size:22px;line-height:1.15}
+.row p{margin:4px 0 0;color:var(--mut);font-size:15.5px}
+.row .tag{font-size:13px;font-weight:600;color:var(--ink);margin-top:8px}
+.go{font-weight:600;color:var(--or);white-space:nowrap;padding-top:2px}
+@media(max-width:560px){a.row{grid-template-columns:32px minmax(0,1fr)}.go{display:none}}
+</style>
+<section class="tools">
+  <h2>The tools</h2>
+  <div id="list"></div>
+</section>
+
+<style>
+footer{margin-top:28px;color:var(--mut);font-size:14px;border-top:1px solid var(--line);padding-top:14px}
+</style>
+<footer>Built with Claude, hands-on, in the field. Each tool opens in its own page.</footer>
+</div>
+
+<script>
+{
+const tools=[
+ ["Install sections & billing plan","How I break a large install into phased sections, with billing milestones tied to each one so the schedule and cash flow stay together.","Phasing · scheduling · billing","https://claude.ai/artifact/PeJoeUWjEuxTHi5DAQbLVQ"],
+ ["Field layout app","A manufacturer's install packet turned into a field app: A/B control points, tape readings for every footing, dig and pole modes, docs and hardware lists.","Plans to holes in the ground","https://thepatrickreardon-sys.github.io/sawmill-layout/site-layout-demo/"],
+ ["Foreman hub","Daily crew checklists, job tracking, punch lists and the footing layout tool in one place on the crew's phones.","Crew management · daily reporting","https://claude.ai/artifact/MoeTJxrYU2GdeXj1S9cdch"],
+ ["Closeout punch list","Walkthrough and closeout tracking so nothing is left open when the owner inspects.","Closeout · quality","https://claude.ai/artifact/5b4vNTQqZd3TwKZL14JPLo"],
+ ["CPSI refresher","Playground safety inspector training I built to keep my certification current and check installs against the standards.","Safety · compliance","https://claude.ai/artifact/LSSkjtXaszGaPEe1fEp72B"]
+];
+document.getElementById('list').innerHTML=tools.map((t,i)=>`<a class="row" href="${t[3]}"><div class="n">${String(i+1).padStart(2,'0')}</div><div><h3>${t[0]}</h3><p>${t[1]}</p><div class="tag">${t[2]}</div></div><div class="go">Open →</div></a>`).join('');
+}
+</script>
+</body>
+</html>
